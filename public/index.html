@@ -27,7 +27,9 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
+.shot img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.hero-art img{width:100%;aspect-ratio:1/1;object-fit:cover}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 section{padding:64px 0}
@@ -164,6 +166,8 @@ footer img{width:22px;height:22px;border-radius:6px;display:inline-block;vertica
 .bf .sv .pr{margin-left:auto;font-weight:700;font-size:.72rem}
 .bf .days{display:flex;gap:5px}.bf .days span{flex:1;text-align:center;padding:6px 2px;border-radius:9px;background:#0a2018;border:1px solid #17432f}
 .bf .days .on{border-color:#22e08a;background:#0d3a2a}
+.shotimg{padding:0;background:#000}.shotimg img{width:100%;height:auto}
+.shotwide{width:100%;max-width:340px;align-self:center;margin-bottom:26px;border-radius:20px;border:6px solid #1b2236;overflow:hidden}.shotwide img{width:100%;height:auto}
 /* Dashboard dorado */
 .s-gold{background:radial-gradient(80% 60% at 50% 0,#3a2c12,#0b0905)}
 .gold{width:100%;max-width:300px;height:100%;border-radius:20px 20px 0 0;border:1px solid #5c4a24;border-bottom:0;background:linear-gradient(160deg,#2a2112,#0e0c08);padding:14px;color:#efe6cf;font-size:.7rem;overflow:hidden}
@@ -305,16 +309,7 @@ details p{color:var(--muted);margin-top:12px}
       <p class="lead">Sistemas reales que hoy usan negocios y clientes de Pergamino. Cada uno con su propia identidad.</p>
       <div class="works">
         <article class="work">
-          <div class="stage s-bf"><div class="mini bf" role="img" aria-label="Pantalla de reserva de turnos de BarberFlowBR">
-            <div class="brandline">BARBER<i>Flow</i> BR</div>
-            <div class="hero-m"><h4>TU PRÓXIMO CORTE<br><span class="y">TE ESPERA.</span></h4><small style="color:#b7d3c5">Elegí servicio, día y horario.</small></div>
-            <div class="sec"><b>1 · Servicio</b><span>Elegí uno</span></div>
-            <div class="sv"><div class="th"></div><div><b>Corte</b><small>25 min</small></div><span class="pr">$ 12.000</span></div>
-            <div class="sv"><div class="th"></div><div><b>Corte + barba</b><small>50 min</small></div><span class="pr">$ 15.000</span></div>
-            <div class="sv"><div class="th"></div><div><b>Global</b><small>2 h</small></div><span class="pr">$ 40.000</span></div>
-            <div class="sec"><b>2 · Día</b></div>
-            <div class="days"><span class="on">Hoy</span><span>Mañana</span><span>Pasado</span></div>
-          </div></div>
+          <div class="stage s-bf"><div class="mini shotimg"><img src="img/barberflow.webp" alt="Pantalla real de reserva de turnos de BarberFlowBR" loading="lazy"></div></div>
           <div class="body">
             <h3>BarberFlowBR</h3>
             <p>Reserva de turnos online para barberías. El cliente elige servicio, día y horario desde el celular, y el barbero recibe el aviso.</p>
@@ -340,13 +335,7 @@ details p{color:var(--muted);margin-top:12px}
         </article>
 
         <article class="work">
-          <div class="stage s-dyh"><div class="mini dyh-m" role="img" aria-label="Pantalla principal de la app Dicho y Hecho">
-            <div class="loc">Pergamino</div>
-            <div class="bn"><h4>Dicho y <em>Hecho</em></h4><small>Alguien lo necesita. Alguien lo hace.</small></div>
-            <div class="se">¿Qué estás buscando?</div>
-            <div class="ch"><span>Albañilería</span><span>Pintura</span><span>Plomería</span><span>Electricidad</span></div>
-            <div class="pub"><b>Publicá tu pedido</b><small>Contá qué necesitás y te escriben los trabajadores. Es gratis.</small></div>
-          </div></div>
+          <div class="stage s-dyh"><div class="shotwide"><img src="img/dichoyhecho.webp" alt="Pantalla real de la app Dicho y Hecho" loading="lazy"></div></div>
           <div class="body">
             <h3>Dicho y Hecho</h3>
             <p>Plataforma de pedidos y oficios de Pergamino: publicás lo que necesitás y te escriben los trabajadores. Con directorio de locales.</p>
@@ -354,7 +343,7 @@ details p{color:var(--muted);margin-top:12px}
           </div>
         </article>
       </div>
-      <p class="note">Las pantallas son recreaciones con datos de ejemplo.</p>
+      <p class="note">Las pantallas de BarberFlowBR y Dicho y Hecho son capturas reales; el panel de finanzas usa datos de ejemplo.</p>
     </div>
   </section>
 
