@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modus Grid | Webs, sistemas y aplicaciones para negocios</title>
+<meta name="description" content="Desarrollo digital a medida para comercios y emprendedores: webs, sistemas, aplicaciones e identidad digital. Pergamino, Buenos Aires.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://modusgrid.com.ar/">
+<meta property="og:locale" content="es_AR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Modus Grid","description":"Desarrollo web, sistemas y aplicaciones a medida para comercios y emprendedores.","email":"modus.grid.arg@gmail.com","telephone":"+5492477201614","areaServed":"AR","address":{"@type":"PostalAddress","addressLocality":"Pergamino","addressRegion":"Buenos Aires","addressCountry":"AR"},"sameAs":["https://www.instagram.com/modus.grid"]}</script>
+<meta property="og:title" content="Modus Grid | Web & Software">
+<meta property="og:description" content="Tecnología funcional, diseñada para vos.">
+<meta property="og:image" content="img/nace.webp">
+<style>
+:root{
+  --bg:#05070d;--surface:#0d1220;--surface-2:#151c2e;
+  --text:#f5f7fb;--muted:#9aa4b8;--blue:#1f7bff;--cyan:#19c2ff;--lime:#a6f23b;
+  --line:rgba(255,255,255,.09);--radius:24px;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--display:"Sora","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.shot img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.hero-art img{width:100%;aspect-ratio:1/1;object-fit:cover}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3,.brand,.quote,.btn,.pill{font-family:var(--display)}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);letter-spacing:-.03em;line-height:1.08;font-weight:800}
+.lead{color:var(--muted);margin-top:14px;max-width:52ch;font-size:1.05rem}
+
+/* Barra */
+.nav{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.65);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand span b{color:var(--cyan)}
+.links{display:flex;gap:22px;align-items:center;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+@media(max-width:720px){.links a:not(.pill){display:none}}
+
+.btn,.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:999px;transition:transform .15s ease,filter .15s ease}
+.btn:active,.pill:active{transform:scale(.97)}
+.pill{background:var(--lime);color:#0a1200;padding:9px 18px;font-size:.9rem}
+.btn{padding:15px 26px;font-size:1rem}
+.btn-lime{background:var(--lime);color:#0a1200}
+.btn-lime:hover,.pill:hover{filter:brightness(1.08)}
+.btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
+
+/* Hero */
+.hero{position:relative;padding:72px 0 56px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-10% -20% auto -20%;height:620px;z-index:-1;
+  background:radial-gradient(60% 60% at 75% 30%,rgba(31,123,255,.38),transparent 70%),radial-gradient(40% 50% at 15% 10%,rgba(25,194,255,.14),transparent 70%)}
+.hero .wrap{display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-art{order:-1;max-width:260px}}
+.hero h1{font-size:clamp(2.3rem,6.6vw,4.2rem);line-height:1.06;letter-spacing:-.035em;font-weight:800;animation:rise .8s ease both}
+.hero h1 .blue{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:20px;color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.25rem);max-width:36ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-art{position:relative;justify-self:center;width:100%;max-width:380px}
+.hero-art img{border-radius:34%;box-shadow:0 0 0 1px var(--line),0 30px 90px rgba(31,123,255,.45);animation:float 6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Franja */
+.strip{border-block:1px solid var(--line);background:var(--surface);padding:18px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:center;color:var(--muted);font-weight:600;font-size:.95rem}
+.strip .wrap span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:10px}
+
+/* Qué es */
+.about{display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:center}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.about p+p{margin-top:14px;color:var(--muted)}
+.about strong{color:var(--text)}
+
+/* Servicios */
+.grid{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .2s}
+.card:hover{border-color:rgba(25,194,255,.5)}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:rgba(31,123,255,.14);color:var(--cyan)}
+.ico.g{background:rgba(166,242,59,.12);color:var(--lime)}
+.ico svg{width:26px;height:26px}
+.card h3{font-size:1.2rem;letter-spacing:-.01em;margin-bottom:6px}
+.card .tag{color:var(--text);font-weight:600;font-size:.95rem}
+.card p{color:var(--muted);font-size:.95rem;margin-top:8px}
+
+/* Barberías + mockup */
+.feature{display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center;background:linear-gradient(150deg,#0b2656,#080d1a 65%);border:1px solid rgba(31,123,255,.4);border-radius:32px;padding:clamp(24px,5vw,52px)}
+@media(max-width:820px){.feature{grid-template-columns:1fr}}
+.feature ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.feature li{display:flex;gap:12px;color:#d3e2ff}
+.feature li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1200' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
+.phone{justify-self:center;width:260px;background:#000;border-radius:38px;border:7px solid #1b2236;padding:18px 14px 20px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.phone .top{font-weight:700;font-size:1.05rem;margin:4px 6px 12px}
+.tabs{display:flex;gap:6px;background:#10162a;border-radius:10px;padding:3px;margin-bottom:12px;font-size:.72rem;text-align:center}
+.tabs span{flex:1;padding:5px;border-radius:8px;color:var(--muted)}
+.tabs .on{background:#242d47;color:var(--text);font-weight:600}
+.turno{display:flex;align-items:center;gap:10px;background:#0f1526;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.turno .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.turno b{display:block;font-size:.82rem}
+.turno small{color:var(--muted);font-size:.7rem}
+.turno .h{margin-left:auto;font-weight:700;font-size:.8rem;color:var(--lime)}
+
+/* Proceso */
+.steps{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);font-weight:800;margin-bottom:14px}
+.step h3{font-size:1.1rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* Nace */
+.born{display:grid;gap:36px;grid-template-columns:.8fr 1.2fr;align-items:center}
+@media(max-width:820px){.born{grid-template-columns:1fr}}
+.born .shot{max-width:420px}
+.quote{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.quote span{color:var(--lime)}
+
+/* Dicho y Hecho */
+.dyh{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.dyh p{color:var(--muted);max-width:50ch;margin-top:10px}
+
+/* Contacto */
+.contact{text-align:center;padding:80px 0 96px;position:relative;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 70% at 50% 100%,rgba(31,123,255,.35),transparent 70%)}
+.contact .lead{margin-inline:auto}
+.contact .actions{justify-content:center}
+.num{margin-top:18px;color:var(--muted);font-size:.95rem}
+
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer img{width:22px;height:22px;border-radius:6px;display:inline-block;vertical-align:middle;margin-right:8px}
+
+/* Trabajos */
+.works{display:grid;gap:18px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.stage{height:350px;display:flex;justify-content:center;align-items:flex-end;padding:26px 18px 0;overflow:hidden;position:relative}
+.work .body{padding:22px 24px 26px;border-top:1px solid var(--line)}
+.work h3{font-size:1.2rem;letter-spacing:-.01em}
+.work p{color:var(--muted);font-size:.95rem;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted)}
+.note{margin-top:18px;color:var(--muted);font-size:.85rem}
+.mini{width:215px;height:100%;border-radius:30px 30px 0 0;border:6px solid #1b2236;border-bottom:0;padding:12px 11px;overflow:hidden;font-size:.68rem;line-height:1.35}
+.mini h4{font-family:var(--display);font-size:.95rem;line-height:1.1}
+/* BarberFlow */
+.s-bf{background:radial-gradient(80% 60% at 50% 0,#0d3a2a,#06100c)}
+.bf{background:#04150f}
+.bf .brandline{font-family:var(--display);font-weight:800;font-size:.85rem;margin-bottom:8px}
+.bf .brandline i{color:#22e08a;font-style:italic}
+.bf .hero-m{border-radius:12px;padding:11px;background:linear-gradient(120deg,#0b4a32,#0a1c16);border:1px solid #1f7a52;margin-bottom:10px}
+.bf .y{color:#f2e100}
+.bf .sec{display:flex;justify-content:space-between;margin:9px 0 6px;color:#9fb8ab}
+.bf .sec b{color:#fff;font-size:.78rem}.bf .sec b::first-letter{color:#22e08a}
+.bf .sv{display:flex;align-items:center;gap:8px;background:#0a2018;border:1px solid #17432f;border-radius:11px;padding:7px;margin-bottom:6px}
+.bf .th{flex:none;width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#2a6b52,#12261e)}
+.bf .sv b{display:block;font-size:.72rem}.bf .sv small{color:#8fa89b}
+.bf .sv .pr{margin-left:auto;font-weight:700;font-size:.72rem}
+.bf .days{display:flex;gap:5px}.bf .days span{flex:1;text-align:center;padding:6px 2px;border-radius:9px;background:#0a2018;border:1px solid #17432f}
+.bf .days .on{border-color:#22e08a;background:#0d3a2a}
+/* Dashboard dorado */
+.s-gold{background:radial-gradient(80% 60% at 50% 0,#3a2c12,#0b0905)}
+.gold{width:100%;max-width:300px;height:100%;border-radius:20px 20px 0 0;border:1px solid #5c4a24;border-bottom:0;background:linear-gradient(160deg,#2a2112,#0e0c08);padding:14px;color:#efe6cf;font-size:.7rem;overflow:hidden}
+.gold .net{border:1px solid #6b5628;border-radius:14px;padding:11px 13px;background:linear-gradient(135deg,#5a4725,#2a2112)}
+.gold .net small{color:#e0c274;font-weight:600}
+.gold .net b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:#e6c46a;line-height:1.15}
+.gold .seg{display:flex;margin:10px 0;border:1px solid #4a3c1f;border-radius:999px;padding:2px;text-align:center;color:#b9ab86}
+.gold .seg span{flex:1;padding:4px}.gold .seg .on{background:#4d3f22;border-radius:999px;color:#fff}
+.gold .go{background:linear-gradient(#e8cb7d,#b8933f);color:#2a2008;border-radius:999px;text-align:center;font-weight:700;letter-spacing:.12em;padding:8px;font-size:.62rem}
+.gold .rw{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #3b3118}
+.gold .rw small{display:block;color:#a99c78;font-size:.62rem}
+.gold .bars{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:10px}
+.gold .bars i{flex:1;background:#6e5b2c;border-radius:3px 3px 0 0}.gold .bars i:last-child{background:#d8b45a}
+/* Dicho y Hecho */
+.s-dyh{background:radial-gradient(80% 60% at 50% 0,#1f2d52,#0a1020)}
+.dyh-m{background:#0f172a}
+.dyh-m .loc{display:inline-flex;align-items:center;gap:5px;background:#1b2740;border-radius:999px;padding:4px 10px;font-weight:700;margin-bottom:9px}
+.dyh-m .loc::before{content:"";width:7px;height:7px;border-radius:50%;background:#2dd4bf}
+.dyh-m .bn{border-radius:14px;padding:11px;background:linear-gradient(120deg,#33405f,#1b2540 60%,#c9863a);margin-bottom:8px}
+.dyh-m .bn em{color:#ff6b86;font-style:normal}
+.dyh-m .se{background:#1b2740;border-radius:11px;padding:9px;color:#8b97b3;margin-bottom:8px}
+.dyh-m .ch{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px}
+.dyh-m .ch span{background:#1b2740;border-radius:9px;padding:9px 0;text-align:center;font-size:.56rem;font-weight:700;color:#cfd7ea}
+.dyh-m .ch span::before{content:"";display:block;width:12px;height:12px;border:2px solid #2dd4bf;border-radius:4px;margin:0 auto 4px}
+.dyh-m .pub{border-radius:14px;padding:12px;background:linear-gradient(120deg,#6a1730,#a82d4b)}
+.dyh-m .pub b{font-family:var(--display);font-size:.85rem;display:block}.dyh-m .pub small{opacity:.85}
+
+/* Formulario */
+.contact-grid{display:grid;gap:28px;grid-template-columns:.9fr 1.1fr;text-align:left;margin-top:36px;align-items:start}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.info{display:grid;gap:12px}
+.info a,.info div{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.info small{display:block;color:var(--muted);font-size:.78rem}
+.info b{font-weight:600;font-size:.98rem;word-break:break-all}
+.info svg{flex:none;width:22px;height:22px;color:var(--cyan)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,32px);display:grid;gap:14px}
+label{font-size:.85rem;color:var(--muted);display:grid;gap:6px;font-weight:500}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);font:inherit;font-size:1rem}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{font-size:.92rem;min-height:1.3em}
+.msg.ok{color:var(--lime)}.msg.err{color:#ff7a7a}
+button.btn{border:0;cursor:pointer}
+button.btn[disabled]{opacity:.6;cursor:wait}
+
+/* FAQ */
+.faq{margin-top:30px;display:grid;gap:10px;max-width:780px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+summary{cursor:pointer;font-weight:600;font-family:var(--display);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.png" alt="" width="34" height="34"><span>MODUS <b>GRID</b></span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#barberias">Barberías</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a class="pill" href="#contacto">Hablemos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Tu negocio en el <span class="blue">siguiente nivel.</span></h1>
+        <p>Desarrollamos webs, sistemas y aplicaciones a medida para comercios y emprendedores. Tecnología funcional, diseñada para vos.</p>
+        <div class="actions">
+          <a class="btn btn-lime" href="https://wa.me/5492477201614?text=Hola%2C%20quiero%20consultar%20por%20una%20web%20o%20sistema%20para%20mi%20negocio" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-art"><img src="img/logo.png" alt="Logo de Modus Grid" width="380" height="380"></div>
+    </div>
+  </div>
+
+  <div class="strip"><div class="wrap"><span>Webs</span><span>Sistemas</span><span>Aplicaciones</span><span>Identidad digital</span></div></div>
+
+  <section id="nosotros">
+    <div class="wrap about">
+      <div class="shot"><img src="img/que-es.webp" alt="Publicación: ¿Qué es Modus Grid?" width="1080" height="1080" loading="lazy"></div>
+      <div>
+        <h2>Ideas + tecnología = negocios reales</h2>
+        <p style="color:var(--muted);margin-top:16px">Somos una empresa de desarrollo digital que crea <strong>soluciones a medida</strong> para comercios y emprendedores.</p>
+        <p>Diseñamos y desarrollamos webs, sistemas y aplicaciones que no solo se ven bien: <strong>hacen crecer tu negocio.</strong></p>
+        <p>Trabajamos desde Pergamino y también somos los fundadores de <a href="https://www.instagram.com/dichoyhecho.app" target="_blank" rel="noopener" style="color:var(--cyan)">@dichoyhecho.app</a>, así que conocemos de primera mano lo que necesita un negocio de barrio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <h2>Lo que hacemos</h2>
+      <p class="lead">Desde una web simple hasta un sistema completo con turnos, clientes y panel de administración.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+          <h3>Webs</h3><div class="tag">Tu presencia online, tu mejor carta.</div>
+          <p>Sitios rápidos, prolijos y pensados para el celular, donde tus clientes te encuentran y te escriben.</p>
+        </article>
+        <article class="card">
+          <div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <h3>Aplicaciones</h3><div class="tag">Tu negocio, en la palma de la mano.</div>
+          <p>Apps que se usan desde el celu: reservas, pedidos, avisos y todo lo que necesites tener a mano.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></div>
+          <h3>Sistemas</h3><div class="tag">Procesos más simples, resultados más grandes.</div>
+          <p>Software a medida para ordenar turnos, stock, clientes y ventas en un solo panel.</p>
+        </article>
+        <article class="card">
+          <div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18M15 3l-3 18"/></svg></div>
+          <h3>Identidad digital</h3><div class="tag">Una marca sólida también se ve.</div>
+          <p>Logo, colores y estilo para que tu negocio se vea profesional en la web y en las redes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajos">
+    <div class="wrap">
+      <h2>Nuestros trabajos</h2>
+      <p class="lead">Sistemas reales que hoy usan negocios y clientes de Pergamino. Cada uno con su propia identidad.</p>
+      <div class="works">
+        <article class="work">
+          <div class="stage s-bf"><div class="mini bf" role="img" aria-label="Pantalla de reserva de turnos de BarberFlowBR">
+            <div class="brandline">BARBER<i>Flow</i> BR</div>
+            <div class="hero-m"><h4>TU PRÓXIMO CORTE<br><span class="y">TE ESPERA.</span></h4><small style="color:#b7d3c5">Elegí servicio, día y horario.</small></div>
+            <div class="sec"><b>1 · Servicio</b><span>Elegí uno</span></div>
+            <div class="sv"><div class="th"></div><div><b>Corte</b><small>25 min</small></div><span class="pr">$ 12.000</span></div>
+            <div class="sv"><div class="th"></div><div><b>Corte + barba</b><small>50 min</small></div><span class="pr">$ 15.000</span></div>
+            <div class="sv"><div class="th"></div><div><b>Global</b><small>2 h</small></div><span class="pr">$ 40.000</span></div>
+            <div class="sec"><b>2 · Día</b></div>
+            <div class="days"><span class="on">Hoy</span><span>Mañana</span><span>Pasado</span></div>
+          </div></div>
+          <div class="body">
+            <h3>BarberFlowBR</h3>
+            <p>Reserva de turnos online para barberías. El cliente elige servicio, día y horario desde el celular, y el barbero recibe el aviso.</p>
+            <div class="tags"><span>Turnos online</span><span>Mobile first</span><span>Notificaciones</span></div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="stage s-gold"><div class="gold" role="img" aria-label="Panel de finanzas de Fausto Furlano y Buti BarberShop, con datos de ejemplo">
+            <div class="net"><small>Este mes · ganancia neta</small><b>$ 3.480.000</b></div>
+            <div class="seg"><span>Día</span><span>Semana</span><span class="on">Mes</span></div>
+            <div class="go">GENERAR RESUMEN DEL DÍA</div>
+            <div class="rw"><span>Ingresos<small>incluye productos</small></span><b>$ 4.900.000</b></div>
+            <div class="rw"><span>Comisiones de los barberos</span><b>– $ 1.100.000</b></div>
+            <div class="rw"><span>Gastos</span><b>– $ 320.000</b></div>
+            <div class="bars"><i style="height:55%"></i><i style="height:20%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:60%"></i></div>
+          </div></div>
+          <div class="body">
+            <h3>Fausto Furlano &amp; Buti BarberShop</h3>
+            <p>Panel de gestión para el equipo: agenda, barberos, clientes y finanzas con comisiones y resumen diario.</p>
+            <div class="tags"><span>Panel de gestión</span><span>Finanzas</span><span>Equipo</span></div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="stage s-dyh"><div class="mini dyh-m" role="img" aria-label="Pantalla principal de la app Dicho y Hecho">
+            <div class="loc">Pergamino</div>
+            <div class="bn"><h4>Dicho y <em>Hecho</em></h4><small>Alguien lo necesita. Alguien lo hace.</small></div>
+            <div class="se">¿Qué estás buscando?</div>
+            <div class="ch"><span>Albañilería</span><span>Pintura</span><span>Plomería</span><span>Electricidad</span></div>
+            <div class="pub"><b>Publicá tu pedido</b><small>Contá qué necesitás y te escriben los trabajadores. Es gratis.</small></div>
+          </div></div>
+          <div class="body">
+            <h3>Dicho y Hecho</h3>
+            <p>Plataforma de pedidos y oficios de Pergamino: publicás lo que necesitás y te escriben los trabajadores. Con directorio de locales.</p>
+            <div class="tags"><span>Plataforma</span><span>Pedidos</span><span>Directorio de locales</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="note">Las pantallas son recreaciones con datos de ejemplo.</p>
+    </div>
+  </section>
+
+  <section id="barberias">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <h2>Sistema de turnos para barberías</h2>
+          <p class="lead" style="color:#b9cdf5">Dejá de contestar mensajes uno por uno. Tus clientes reservan solos y cada barbero ve su agenda.</p>
+          <ul>
+            <li>Reservas online a cualquier hora, con tu marca</li>
+            <li>Agenda individual para cada barbero</li>
+            <li>Avisos de turnos nuevos al barbero y al dueño</li>
+            <li>Panel de administración para manejar todo desde el celu</li>
+          </ul>
+          <div class="actions"><a class="btn btn-lime" href="https://wa.me/5492477201614?text=Hola%2C%20quiero%20el%20sistema%20de%20turnos%20para%20mi%20barber%C3%ADa" target="_blank" rel="noopener">Quiero verlo funcionando</a></div>
+        </div>
+        <div class="phone" role="img" aria-label="Ejemplo de agenda de turnos en el celular">
+          <div class="top">Turnos</div>
+          <div class="tabs"><span class="on">Hoy</span><span>Mañana</span><span>Semana</span></div>
+          <div class="turno"><div class="av">M</div><div><b>Corte + barba</b><small>Mateo</small></div><span class="h">10:00</span></div>
+          <div class="turno"><div class="av">L</div><div><b>Corte</b><small>Lucas</small></div><span class="h">12:00</span></div>
+          <div class="turno"><div class="av">S</div><div><b>Barba</b><small>Santi</small></div><span class="h">12:30</span></div>
+          <div class="turno"><div class="av">N</div><div><b>Corte + cejas</b><small>Nico</small></div><span class="h">13:30</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <h2>Cómo trabajamos</h2>
+      <p class="lead">Un proceso simple, con precio claro desde el principio.</p>
+      <div class="steps">
+        <div class="step"><h3>Charlamos</h3><p>Nos contás cómo funciona tu negocio y qué querés resolver.</p></div>
+        <div class="step"><h3>Diseñamos</h3><p>Te mostramos cómo se va a ver, con tu identidad y colores.</p></div>
+        <div class="step"><h3>Desarrollamos</h3><p>Lo construimos a medida y lo probamos con vos.</p></div>
+        <div class="step"><h3>Publicamos</h3><p>Lo ponemos online y te acompañamos con los ajustes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap born">
+      <div class="shot"><img src="img/nace.webp" alt="Publicación: Nace Modus Grid" width="1080" height="1080" loading="lazy"></div>
+      <div>
+        <p class="quote">Tu idea también puede ser <span>un sistema.</span></p>
+        <p class="lead">Una nueva forma de crear tecnología para negocios: simple de usar, hecha a tu medida y pensada para que tus clientes y tu equipo la usen todos los días.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="dyh">
+        <div>
+          <h2>Fundadores de Dicho y Hecho</h2>
+          <p>Además de trabajar para otros negocios, armamos nuestros propios productos. Seguinos en Instagram para ver lo que vamos publicando.</p>
+        </div>
+        <div class="actions" style="margin:0">
+          <a class="btn btn-ghost" href="https://www.instagram.com/dichoyhecho.app" target="_blank" rel="noopener">@dichoyhecho.app</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/modus.grid" target="_blank" rel="noopener">@modus.grid</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Cuánto tarda en estar lista mi web o sistema?</summary><p>Depende del alcance. Una web institucional puede estar en pocos días; un sistema con turnos y panel lleva más. Te damos un plazo cerrado en la propuesta.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Cada proyecto es a medida, por eso presupuestamos después de charlar. Te pasamos un precio claro, sin costos escondidos.</p></details>
+        <details><summary>¿Se puede usar desde el celular?</summary><p>Sí. Todo lo que hacemos está pensado primero para el celular, tanto para tus clientes como para vos y tu equipo.</p></details>
+        <details><summary>¿Trabajan con negocios de otras ciudades?</summary><p>Somos de Pergamino y trabajamos con negocios de la zona y de todo el país, de forma remota.</p></details>
+        <details><summary>¿Qué pasa después de publicar?</summary><p>Te acompañamos con ajustes y mejoras. Si tu negocio crece, el sistema crece con vos.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <h2>Contanos qué necesitás</h2>
+      <p class="lead">Escribinos y te respondemos con una propuesta clara y un precio, sin vueltas.</p>
+      <div class="contact-grid">
+        <div class="info">
+          <a href="https://wa.me/5492477201614?text=Hola%2C%20quiero%20consultar%20por%20una%20web%20o%20sistema%20para%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.300-4.400A9 9 0 1 1 21 12z"/></svg><span><small>WhatsApp</small><b>+54 9 2477 20-1614</b></span></a>
+          <a href="mailto:modus.grid.arg@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small><b>modus.grid.arg@gmail.com</b></span></a>
+          <a href="https://www.instagram.com/modus.grid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".8" fill="currentColor"/></svg><span><small>Instagram</small><b>@modus.grid</b></span></a>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.100 7-11a7 7 0 1 0-14 0c0 4.900 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span><small>Ubicación</small><b>Pergamino, Buenos Aires</b></span></div>
+        </div>
+        <form id="form" novalidate>
+          <label>Nombre<input name="nombre" autocomplete="name" required maxlength="80"></label>
+          <label>WhatsApp o email<input name="contacto" autocomplete="off" required maxlength="120"></label>
+          <label>¿Qué necesitás?
+            <select name="servicio"><option>Una web</option><option>Un sistema de turnos</option><option>Una aplicación</option><option>Identidad digital</option><option>Otra cosa</option></select>
+          </label>
+          <label>Mensaje<textarea name="mensaje" required maxlength="1000" placeholder="Contanos sobre tu negocio y qué querés resolver"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>No completar<input name="web" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-lime" type="submit">Enviar consulta</button>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><img src="img/logo.png" alt="" width="22" height="22">© <span id="year">2026</span> Modus Grid</span>
+    <span>Pergamino, Buenos Aires · modus.grid.arg@gmail.com</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5492477201614?text=Hola%2C%20quiero%20consultar%20por%20una%20web%20o%20sistema%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l4.9-1.4A10 10 0 1 0 12 2z"/><path fill="#25d366" d="M9 7.5c.3-.3.8-.3 1 .1l.7 1.6c.1.3 0 .5-.2.7l-.5.6c.6 1.200 1.500 2.100 2.700 2.700l.6-.6c.2-.2.5-.3.7-.2l1.600.7c.4.200.4.700.1 1-.7.800-1.800 1-3 .5-2.200-.9-3.700-2.400-4.500-4.600-.3-.9-.1-1.700.8-2.500z"/></svg>
+</a>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+  var f=document.getElementById('form'),m=document.getElementById('msg'),b=f.querySelector('button');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=Object.fromEntries(new FormData(f).entries());
+    if(!d.nombre.trim()||!d.contacto.trim()||!d.mensaje.trim()){m.className='msg err';m.textContent='Completá nombre, contacto y mensaje.';return;}
+    b.disabled=true;m.className='msg';m.textContent='Enviando…';
+    fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok){m.className='msg ok';m.textContent='¡Recibimos tu consulta! Te respondemos a la brevedad.';f.reset();}
+        else{m.className='msg err';m.textContent=x.j.error||'No pudimos enviarla. Escribinos por WhatsApp.';}
+      })
+      .catch(function(){m.className='msg err';m.textContent='Sin conexión. Escribinos por WhatsApp.';})
+      .finally(function(){b.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
